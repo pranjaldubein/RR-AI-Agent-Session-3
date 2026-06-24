@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Agent Workshop Handbook - Session 3 V4.3</title>
+  <style>
+    :root {
+      --navy: #07122f;
+      --navy-2: #0c1839;
+      --panel: rgba(255, 255, 255, 0.07);
+      --panel-strong: rgba(255, 255, 255, 0.11);
+      --line: rgba(255, 255, 255, 0.15);
+      --line-soft: rgba(255, 255, 255, 0.08);
+      --orange: #ff6716;
+      --orange-2: #ff8a3c;
+      --cream: #fff8ea;
+      --muted: #aab3d1;
+      --ink: #0a1023;
+      --shadow: 0 26px 70px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 14% 58%, rgba(255, 103, 22, 0.16), transparent 22rem),
+        radial-gradient(circle at 82% 15%, rgba(255, 103, 22, 0.09), transparent 26rem),
+        var(--navy);
+      line-height: 1.5;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -20vmax;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.46;
+      background:
+        repeating-radial-gradient(circle at 18% 64%,
+          transparent 0,
+          transparent 32px,
+          rgba(255, 255, 255, 0.08) 34px,
+          rgba(255, 255, 255, 0.08) 36px,
+          transparent 38px),
+        repeating-radial-gradient(circle at 82% 22%,
+          transparent 0,
+          transparent 44px,
+          rgba(255, 103, 22, 0.14) 46px,
+          rgba(255, 103, 22, 0.14) 48px,
+          transparent 50px);
+    }
+
+    body::after {
+      opacity: 0.18;
+      transform: rotate(-8deg) scale(1.08);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 44px 0 56px;
+    }
+
+    .site-header,
+    .section-header,
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .site-header {
+      margin-bottom: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      box-shadow: 0 12px 35px rgba(255, 103, 22, 0.2);
+      flex: 0 0 auto;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.27rem;
+      line-height: 1.05;
+      font-weight: 850;
+      letter-spacing: 0;
+    }
+
+    .brand-subtitle,
+    .eyebrow,
+    .label {
+      color: var(--orange-2);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      gap: 9px;
+      padding: 8px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--cream);
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 0 7px rgba(255, 103, 22, 0.1);
+      flex: 0 0 auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 42px;
+      align-items: start;
+      margin-bottom: 34px;
+    }
+
+    .hero h1 {
+      margin: 16px 0 22px;
+      color: var(--cream);
+      font-size: clamp(3rem, 7vw, 6.35rem);
+      line-height: 0.92;
+      letter-spacing: 0;
+      max-width: 900px;
+    }
+
+    .accent {
+      color: var(--orange);
+      display: block;
+    }
+
+    .lede {
+      max-width: 920px;
+      margin: 0;
+      color: var(--cream);
+      font-size: clamp(1.18rem, 2.2vw, 1.75rem);
+      font-weight: 720;
+    }
+
+    .intro {
+      max-width: 860px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .lede strong,
+    .intro strong,
+    .table-wrap strong {
+      color: var(--orange-2);
+    }
+
+    .goal-card {
+      border: 1px solid var(--line);
+      background: linear-gradient(150deg, rgba(255, 103, 22, 0.16), rgba(255, 255, 255, 0.06));
+      border-radius: 8px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 22px;
+    }
+
+    .goal-card h2 {
+      margin: 0 0 18px;
+      font-size: 1.35rem;
+    }
+
+    .goal-list,
+    .plain-list,
+    .summary-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .goal-list li,
+    .plain-list li,
+    .summary-list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      align-items: start;
+      color: var(--cream);
+      font-weight: 720;
+    }
+
+    .check {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border: 1px solid rgba(255, 103, 22, 0.55);
+      border-radius: 7px;
+      background: rgba(255, 103, 22, 0.12);
+      color: var(--orange-2);
+      font-size: 0.84rem;
+      font-weight: 900;
+    }
+
+    .section {
+      margin-top: 46px;
+    }
+
+    .layer-label {
+      margin: 56px 0 -20px;
+      color: var(--orange-2);
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: 0.72rem;
+      font-weight: 900;
+    }
+
+    .section-header {
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .section h2 {
+      margin: 8px 0 0;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.03;
+      letter-spacing: 0;
+    }
+
+    .section-copy {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0;
+    }
+
+    .panel,
+    .step-card,
+    .table-wrap,
+    .preview {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.065);
+      border-radius: 8px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.16);
+      min-width: 0;
+    }
+
+    .panel {
+      padding: 24px;
+    }
+
+    .panel h3,
+    .step-card h3,
+    .callout h3 {
+      margin: 0 0 10px;
+    }
+
+    .panel p,
+    .step-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .panel .intro {
+      margin-top: 18px;
+    }
+
+    .insight-grid,
+    .takeaway-grid,
+    .model-grid,
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .model-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+      border: 1px solid rgba(255, 103, 22, 0.34);
+      background: rgba(255, 103, 22, 0.1);
+      border-radius: 8px;
+      padding: 22px;
+    }
+
+    .trace-workflow {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .architecture-workflow {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .simple-workflow {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pipeline-workflow {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .decision-workflow {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .agent-system {
+      border: 1px solid rgba(255, 103, 22, 0.62);
+      background: rgba(255, 103, 22, 0.12);
+      border-radius: 8px;
+      padding: 18px;
+      margin-top: 14px;
+    }
+
+    .model-comparison-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .agent-system-line {
+      display: grid;
+      grid-template-columns: minmax(130px, 0.45fr) minmax(0, 2fr) minmax(130px, 0.45fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .agent-components {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .component-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(3, 9, 26, 0.52);
+      padding: 14px;
+      min-width: 0;
+    }
+
+    .component-card strong {
+      display: block;
+      color: var(--cream);
+      font-size: 1.02rem;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .component-card code {
+      display: inline-block;
+      color: var(--orange-2);
+      font-size: 0.78rem;
+      line-height: 1.25;
+    }
+
+    .component-card p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 680;
+      line-height: 1.35;
+    }
+
+    .agent-diagram {
+      border: 1px solid rgba(255, 103, 22, 0.34);
+      background: rgba(255, 255, 255, 0.055);
+      border-radius: 8px;
+      padding: 22px;
+      box-shadow: 0 18px 52px rgba(0, 0, 0, 0.2);
+    }
+
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: minmax(180px, 0.75fr) minmax(0, 2fr) minmax(180px, 0.75fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .diagram-card,
+    .loop-card,
+    .state-strip,
+    .explainer-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(3, 9, 26, 0.48);
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .diagram-card strong,
+    .loop-card strong,
+    .state-strip strong,
+    .explainer-card strong {
+      color: var(--orange-2);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .diagram-card p,
+    .loop-card p,
+    .state-strip p,
+    .explainer-card p {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 680;
+    }
+
+    .loop-container {
+      border: 1px dashed rgba(255, 103, 22, 0.62);
+      border-radius: 8px;
+      padding: 18px;
+      background: rgba(255, 103, 22, 0.08);
+    }
+
+    .loop-container h3 {
+      margin: 0 0 14px;
+      color: var(--cream);
+    }
+
+    .loop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .decision-card {
+      border-color: rgba(255, 103, 22, 0.7);
+      background: rgba(255, 103, 22, 0.16);
+    }
+
+    .diagram-support {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 0.45fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .state-list,
+    .explainer-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .state-list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 12px;
+    }
+
+    .state-list span {
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
+      padding: 9px;
+      color: var(--cream);
+      font-weight: 760;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .explainer-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 14px;
+    }
+
+    .flow-item {
+      display: grid;
+      place-items: center;
+      min-height: 78px;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(3, 9, 26, 0.5);
+      color: var(--cream);
+      text-align: center;
+      font-weight: 860;
+      padding: 10px;
+    }
+
+    .step-card {
+      padding: 22px;
+      min-height: 230px;
+    }
+
+    .wide {
+      grid-column: 1 / -1;
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .number {
+      color: var(--orange);
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .icon {
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255, 103, 22, 0.35);
+      border-radius: 8px;
+      background: rgba(255, 103, 22, 0.12);
+      color: var(--orange-2);
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
+    .callout {
+      border: 1px solid rgba(255, 103, 22, 0.34);
+      border-radius: 8px;
+      background: rgba(255, 103, 22, 0.13);
+      padding: 18px;
+      min-width: 0;
+    }
+
+    .callout p {
+      margin: 0;
+      color: var(--cream);
+      font-weight: 720;
+    }
+
+    code,
+    pre {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    code {
+      overflow-wrap: anywhere;
+    }
+
+    pre {
+      margin: 8px 0 0;
+      padding: 12px;
+      overflow-x: auto;
+      border-radius: 8px;
+      background: rgba(2, 6, 19, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #f9fbff;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .os-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+      margin-top: 14px;
+    }
+
+    .os-box {
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
+      background: rgba(3, 9, 26, 0.42);
+      padding: 14px;
+      min-width: 0;
+    }
+
+    .os-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      color: var(--cream);
+      font-weight: 850;
+      font-size: 0.93rem;
+    }
+
+    .note {
+      display: flex;
+      gap: 10px;
+      margin-top: 13px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .note::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      margin-top: 0.5em;
+      border-radius: 50%;
+      background: var(--orange);
+      flex: 0 0 auto;
+    }
+
+    .split-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 0.55fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .split-card > * {
+      min-width: 0;
+    }
+
+    .milestone {
+      margin-top: 16px;
+      border: 1px solid rgba(255, 103, 22, 0.48);
+      background:
+        radial-gradient(circle at 18% 40%, rgba(255, 255, 255, 0.16), transparent 14rem),
+        linear-gradient(135deg, #ff6716, #ff8a3c);
+      border-radius: 8px;
+      padding: 28px;
+      color: #160b04;
+      box-shadow: var(--shadow);
+    }
+
+    .milestone h3 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1;
+    }
+
+    .milestone p,
+    .milestone li {
+      color: rgba(22, 11, 4, 0.82);
+      font-weight: 780;
+    }
+
+    .milestone .plain-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 16px;
+    }
+
+    .milestone .check {
+      border-color: rgba(22, 11, 4, 0.35);
+      background: rgba(22, 11, 4, 0.12);
+      color: #160b04;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      box-shadow: none;
+      max-width: 100%;
+      width: 100%;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 920px;
+    }
+
+    th,
+    td {
+      padding: 16px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--line-soft);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--orange-2);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-size: 0.74rem;
+    }
+
+    td {
+      color: var(--cream);
+      font-weight: 650;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .model-card {
+      border: 1px solid var(--line);
+      background: rgba(3, 9, 26, 0.42);
+      border-radius: 8px;
+      padding: 20px;
+      min-width: 0;
+    }
+
+    .model-card h3 {
+      margin: 0 0 8px;
+      color: var(--orange-2);
+      overflow-wrap: anywhere;
+    }
+
+    .model-card p {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 680;
+    }
+
+    .preview {
+      display: grid;
+      grid-template-columns: 0.75fr 1fr;
+      gap: 18px;
+      padding: 24px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.075);
+    }
+
+    .session-number {
+      color: var(--orange);
+      font-size: clamp(5rem, 18vw, 11rem);
+      line-height: 0.85;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .summary-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 18px;
+      margin-top: 20px;
+    }
+
+    .footer {
+      padding-top: 40px;
+      color: var(--muted);
+      font-weight: 720;
+    }
+
+    .footer strong {
+      color: var(--cream);
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .preview,
+      .insight-grid,
+      .takeaway-grid,
+      .model-grid,
+      .split-card,
+      .diagram-grid,
+      .diagram-support,
+      .explainer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .workflow {
+        grid-template-columns: 1fr;
+      }
+
+      .state-list,
+      .loop-grid,
+      .agent-system-line,
+      .agent-components {
+        grid-template-columns: 1fr;
+      }
+
+      .goal-card {
+        position: static;
+      }
+
+      .steps,
+      .summary-list,
+      .milestone .plain-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        width: min(100% - 28px, 1180px);
+        padding-top: 24px;
+      }
+
+      .site-header,
+      .section-header,
+      .footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .badge-row {
+        justify-content: flex-start;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.65rem, 16vw, 4.5rem);
+      }
+
+      .step-card {
+        padding: 18px;
+      }
+
+      .os-grid {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        min-width: 860px;
+      }
+
+      th,
+      td {
+        padding: 13px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="site-header" aria-label="Workshop header">
+      <div class="brand">
+        <img src="../assets/rr-logo.png" alt="Roadmap Refugees logo" />
+        <div>
+          <p class="brand-title">Roadmap Refugees</p>
+          <div class="brand-subtitle">AI Series</div>
+        </div>
+      </div>
+      <div class="badge-row" aria-label="Workshop details">
+        <span class="pill"><span class="dot"></span> Session 3</span>
+        <span class="pill">Teach AI To Decide</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">AI Agent Workshop</div>
+        <h1>Session 3 <span class="accent">Teach AI To Decide</span></h1>
+        <p class="lede">From Retrieval To Agentic Systems</p>
+        <p class="intro">Last session we built a system that could find information. This session builds a system that decides whether to search, search again, answer, refuse, or stop. That decision loop is what makes a system agentic.</p>
+      </div>
+
+      <aside class="goal-card" aria-labelledby="goal-title">
+        <div class="label">Goal</div>
+        <h2 id="goal-title">You will understand</h2>
+        <ul class="goal-list">
+          <li><span class="check">&check;</span><span>Why agents exist</span></li>
+          <li><span class="check">&check;</span><span>State, or what the system knows right now</span></li>
+          <li><span class="check">&check;</span><span>Tools the AI can use</span></li>
+          <li><span class="check">&check;</span><span>Decisions the system makes</span></li>
+          <li><span class="check">&check;</span><span>Guardrails that keep it safe</span></li>
+          <li><span class="check">&check;</span><span>When the system should stop</span></li>
+        </ul>
+      </aside>
+    </section>
+
+    <div class="layer-label">Why</div>
+
+    <section class="section" aria-labelledby="analyst-title">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Mental model</div>
+          <h2 id="analyst-title">Why Agents Exist</h2>
+        </div>
+        <p class="section-copy">Question: What are Australia Post's biggest risks?</p>
+      </div>
+      <div class="model-grid">
+        <article class="panel">
+          <h3>Bad Analyst</h3>
+          <ul class="plain-list">
+            <li><span class="check">-</span><span>Doesn't read the report</span></li>
+            <li><span class="check">-</span><span>Guesses an answer</span></li>
+            <li><span class="check">-</span><span>Sounds confident</span></li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3>Good Analyst</h3>
+          <ul class="plain-list">
+            <li><span class="check">&check;</span><span>Reads the report</span></li>
+            <li><span class="check">&check;</span><span>Finds evidence</span></li>
+            <li><span class="check">&check;</span><span>Answers from evidence</span></li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3>Senior Analyst</h3>
+          <ul class="plain-list">
+            <li><span class="check">&check;</span><span>Decides what information is needed</span></li>
+            <li><span class="check">&check;</span><span>Searches and checks evidence</span></li>
+            <li><span class="check">&check;</span><span>Stops when confidence is high</span></li>
+          </ul>
+        </article>
+      </div>
+      <p class="intro">An AI agent is closer to the senior analyst. It is useful because it can decide what to do next, not because it magically knows more.</p>
+    </section>
+
+    <section class="section" aria-labelledby="changed-title">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">From Session 2</div>
+          <h2 id="changed-title">What Changed Since Session 2?</h2>
+        </div>
+        <p class="section-copy">Session 2 taught the system how to find information. Session 3 teaches the system how to decide what happens next.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Session 2</th>
+              <th>Session 3</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Retrieve once</td><td>Retrieve multiple times</td></tr>
+            <tr><td>Fixed pipeline</td><td>Dynamic decisions</td></tr>
+            <tr><td>One answer</td><td>Tool selection</td></tr>
+            <tr><td>No memory</td><td>State</td></tr>
+            <tr><td>No stopping logic</td><td>Stop conditions</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="rag-agent-title">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Core comparison</div>
+          <h2 id="rag-agent-title">RAG vs Agent</h2>
+        </div>
+        <p class="section-copy">Every agent can use RAG. Not every RAG system is an agent.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>RAG</th>
+              <th>Agent</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Retrieve once</td><td>Retrieve multiple times</td></tr>
+            <tr><td>Fixed workflow</td><td>Dynamic workflow</td></tr>
+            <tr><td>No decisions</td><td>Makes decisions</td></tr>
+            <tr><td>No stop reason</td><td>Decides when to stop</td></tr>
+            <tr><td>Usually cheaper</td><td>Usually more expensive</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="layer-label">Core Concepts</div>
+
+    <section class="section" aria-labelledby="concepts-title">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">PM vocabulary</div>
+          <h2 id="concepts-title">Four Concepts PMs Need</h2>
+        </div>
+        <p class="section-copy">These concepts are enough to understand the agent without learning the implementation details.</p>
+      </div>
+      <div class="steps">
+        <article class="step-card">
+          <div class="step-top">
+            <span class="number">01</span>
+            <span class="icon">STA</span>
+          </div>
+          <h3>State</h3>
+          <p>Everything the system knows right now: the question, retrieved evidence, confidence, and previous actions.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="number">02</span>
+            <span class="icon">TOL</span>
+          </div>
+          <h3>Tool</h3>
+          <p>Something the AI can do besides generating text: search, retrieval, calculation, or calling an API.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="number">03</span>
+            <span class="icon">DEC</span>
+          </div>
+          <h3>Decision</h3>
+          <p>Choosing what should happen next: search again, answer, refuse, or stop.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-top">
+            <span class="number">04</span>
+            <span class="icon">GRD</span>
+          </div>
+          <h3>Guardrail</h3>
+          <p>A rule that overrides the model: financial questions only, no unsupported claims, or refuse unrelated questions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="agentic-title">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Language trap</div>
+          <h2 id="agentic-title">Agent vs Agentic</h2>
+        </div>
+        <p class="section-copy">People often use these words interchangeably. They are not the same thing.</p>
+      </div>
+      <div class="insight-grid">
+        <article class="panel">
+          <h3>Agentic = Behaviour</h3>
+          <p>A system is agentic when it plans, uses tools, takes multiple steps, checks itself, makes decisions, and stops when complete.</p>
+        </article>
+        <article class="panel">
+          <h3>Agent = Architecture</h3>
+          <p>An agent is a specific system design with state, tools, a decision loop, stop conditions, and memory of previous actions.</p>
+        </article>
+      </div>
+      <div class="table-wrap" style="margin-top: 16px;">
+        <table>
+          <thead>
+            <tr>
+              <th>System</th>
+              <th>Agentic?</th>
+              <th>Agent?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>ChatGPT answering directly</td><td>No</td><td>No</td></tr>
+            <tr><td>RAG chatbot</td><td>Slightly</td><td>No</td></tr>
+            <tr><td>Workflow with planner and evaluator</td><td>Yes</td><td>Maybe</td></tr>
+            <tr><td>Financial agent in Session 3</td><td>Yes</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap" style="margin-top: 16px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Real World Example</th>
+              <th>Agentic?</th>
+              <th>Agent?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Grammarly autocomplete</td><td>No</td><td>No</td></tr>
+            <tr><td>Perplexity search</td><td>Slightly</td><td>No</td></tr>
+            <tr><td>Cursor coding workflow</td><td>Yes</td><td>Maybe</td></tr>
+            <tr><td>Financial agent in Session 3</td><td>Yes</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="intro">The better product question is not "Can we build an agent?" It is "How much agentic behaviour does this problem actually need?" More autonomy increases complexity, cost, latency, and risk.</p>
+    </section>
+
+    <section class="section" aria-labelledby="trap-title">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Product judgement</div>
+          <h2 id="trap-title">The Agent Trap</h2>
+        </div>
+        <p class="section-copy">Not every problem needs an agent. Adding agentic behaviour increases cost, latency, complexity, and failure modes.</p>
+      </div>
+      <div class="insight-grid">
+        <article class="panel">
+          <h3>Sometimes this is enough</h3>
+          <div class="workflow simple-workflow" aria-label="Simple search answer workflow" style="margin-top: 14px;">
+            <div class="flow-item">Search</div>
+            <div class="flow-item">Answer</div>
+          </div>
+        </article>
+        <article class="panel">
+          <h3>Minimum autonomy</h3>
+          <p>The best AI products use the minimum autonomy required. The goal is not maximum autonomy. The goal is solving the customer problem safely and efficiently.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="pm-question-title">
+      <div class="milestone" aria-labelledby="pm-question-title">
+        <h3 id="pm-question-title">The PM Question</h3>
+        <p>Engineers ask: "Can we build an agent?" PMs ask: "Should we build an agent?"</p>
+        <ul class="plain-list">
+          <li><span class="check">&check;</span><span>What decision is being automated?</span></li>
+          <li><span class="check">&check;</span><span>What is the cost of a mistake?</span></li>
+          <li><span class="check">&check;</span><span>What evidence is available?</span></li>
+          <li><span class="check">&check;</span><span>Does the user need control?</span></li>
+          <li><span class="check">&check;</span><span>What happens when confidence is low?</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="layer-label">Architecture</div>
+
+    <section class="section" aria-labelledby="architecture-title">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Architecture</div>
+          <h2 id="architecture-title">The Controlled Agent Loop</h2>
+        </div>
+        <p class="section-copy">Now that the behaviour is clear, the architecture is easier to read: a controlled loop with state, tools, guardrails, evidence, and a stop reason.</p>
+      </div>
+      <div class="workflow architecture-workflow" aria-label="Session 3 financial agent workflow">
+        <div class="flow-item">Question</div>
+        <div class="flow-item">State</div>
+        <div class="flow-item">Decision Loop</div>
+        <div class="flow-item">Tools</div>
+        <div class="flow-item">Evidence</div>
+        <div class="flow-item">Stop Reason</div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="trace-title">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Inspection</div>
+          <h2 id="trace-title">Watch The Trace</h2>
+        </div>
+        <p class="section-copy">A trace shows how the system moved from question to answer.</p>
+      </div>
+      <div class="workflow trace-workflow" aria-label="Agent trace">
+        <div class="flow-item">Question</div>
+        <div class="flow-item">Check Guardrails</div>
+        <div class="flow-item">Plan Search</div>
+        <div class="flow-item">Retrieve Evidence</div>
+        <div class="flow-item">Check Evidence Quality</div>
+        <div class="flow-item">Extract Facts</div>
+        <div class="flow-item">Generate Answer</div>
+        <div class="flow-item">Stop</div>
+      </div>
+      <p class="intro">Every answer can be traced back to a decision, a tool, evidence, and a stop reason. This is what makes agent behaviour inspectable.</p>
+    </section>
+
+    <section class="section" aria-labelledby="langgraph-title">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Control flow</div>
+          <h2 id="langgraph-title">What Is LangGraph?</h2>
+        </div>
+        <p class="section-copy">Last session, we built a pipeline. Every question followed the same path: question, retrieve, answer.</p>
+      </div>
+      <div class="insight-grid">
+        <article class="panel">
+          <h3>Session 2: straight line</h3>
+          <div class="workflow pipeline-workflow" aria-label="Session 2 pipeline" style="margin-top: 14px;">
+            <div class="flow-item">Question</div>
+            <div class="flow-item">Retrieve</div>
+            <div class="flow-item">Answer</div>
+          </div>
+        </article>
+        <article class="panel">
+          <h3>Session 3: decision graph</h3>
+          <div class="workflow decision-workflow" aria-label="Session 3 decision graph" style="margin-top: 14px;">
+            <div class="flow-item">Should I search?</div>
+            <div class="flow-item">Enough evidence?</div>
+            <div class="flow-item">Search again?</div>
+            <div class="flow-item">Answer or stop?</div>
+          </div>
+        </article>
+      </div>
+      <p class="intro">The workflow is no longer a straight line. It becomes a graph of decisions. LangGraph helps developers build that graph with state, control flow, decision paths, loops, and stop conditions.</p>
+      <div class="table-wrap" style="margin-top: 16px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Concept</th>
+              <th>LangGraph Equivalent</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>State</td><td>Shared state object</td></tr>
+            <tr><td>Workflow step</td><td>Node</td></tr>
+            <tr><td>Tool</td><td>Node or callable action</td></tr>
+            <tr><td>Decision</td><td>Conditional edge</td></tr>
+            <tr><td>Agent loop</td><td>Graph</td></tr>
+            <tr><td>Stop reason</td><td>End condition</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="intro">LangGraph does not make the agent intelligent by itself. The intelligence comes from the model, the actions come from tools, and the control flow comes from LangGraph and Python logic.</p>
+      <div class="insight-grid" style="margin-top: 16px;">
+        <article class="panel">
+          <h3>Where LangGraph Lives In This Project</h3>
+          <p>In a production LangGraph application, the framework manages state, nodes, conditional paths, loops, and stop conditions. In this workshop project, that responsibility is primarily handled by <code>agent/02_agent.py</code>.</p>
+        </article>
+        <article class="panel">
+          <h3>LangGraph-Style Controller</h3>
+          <p>Think of <code>agent/02_agent.py</code> as the controller. It maintains state, chooses the next action, records tool outputs, tracks stop reasons, and decides whether the workflow should continue.</p>
+        </article>
+      </div>
+      <p class="intro">The planner, retriever, evaluator, extractor, and answer generator behave like LangGraph nodes. The controller decides how the workflow moves between them. LangGraph is not another model; it is the workflow engine that connects state, tools, decisions, and stop conditions together.</p>
+    </section>
+
+    <div class="layer-label">Implementation</div>
+
+    <section class="section" aria-labelledby="question-flow-title">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">From trace to files</div>
+          <h2 id="question-flow-title">What Happens When You Ask A Question?</h2>
+        </div>
+        <p class="section-copy">Example question: What are Australia Post's key financial risks?</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Step</th>
+              <th>What Happens</th>
+              <th>File</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Check scope</td><td><code>agent/04_guardrails.py</code></td><td>Decide whether the question is in scope or should be refused.</td></tr>
+            <tr><td>2</td><td>Maintain state and choose next action</td><td><code>agent/02_agent.py</code></td><td>Store the question, evidence, facts, answer, quality result, and stop reason.</td></tr>
+            <tr><td>3</td><td>Profile the report</td><td><code>agent/11_profiler.py</code></td><td>Create a profile of report topics so planning can use the report context.</td></tr>
+            <tr><td>4</td><td>Plan retrieval</td><td><code>agent/05_planner.py</code></td><td>Generate better search queries before retrieving evidence.</td></tr>
+            <tr><td>5</td><td>Retrieve evidence</td><td><code>agent/06_retrieve.py</code></td><td>Search ChromaDB using embeddings and return relevant annual-report chunks.</td></tr>
+            <tr><td>6</td><td>Evaluate evidence</td><td><code>agent/07_evaluator.py</code></td><td>Check whether retrieved evidence is strong enough to answer.</td></tr>
+            <tr><td>7</td><td>Extract facts</td><td><code>agent/08_extract_fact.py</code></td><td>Pull structured facts, numbers, page ranges, sections, and relevance from evidence.</td></tr>
+            <tr><td>8</td><td>Generate answer</td><td><code>agent/10_answer.py</code></td><td>Turn evidence, facts, and calculations into the final user-facing answer.</td></tr>
+            <tr><td>9</td><td>Check quality and stop</td><td><code>agent/02_agent.py</code> and <code>agent/03_tools.py</code></td><td>Record quality result and stop reason.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="intro">The important thing is that the agent does not just retrieve once and answer. It can inspect evidence, decide whether it is enough, and stop with a reason. That is the difference between a basic RAG system and an agentic workflow.</p>
+    </section>
+
+    <section class="section" aria-labelledby="one-model-title">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">System design</div>
+          <h2 id="one-model-title">Why Not Use One Model?</h2>
+        </div>
+        <p class="section-copy">Most people imagine AI systems as one model that receives a question and writes an answer.</p>
+      </div>
+      <div class="model-comparison-stack">
+        <article class="panel">
+          <h3>One Model Approach</h3>
+          <div class="workflow pipeline-workflow" aria-label="One model approach" style="margin-top: 14px; border-color: var(--line-soft); background: rgba(255, 255, 255, 0.04);">
+            <div class="flow-item">Question</div>
+            <div class="flow-item">LLM</div>
+            <div class="flow-item">Answer</div>
+          </div>
+          <p class="intro">Simple, but overloaded. Planning, searching, judging, extracting, and writing all depend on the same model.</p>
+        </article>
+        <article class="panel">
+          <h3>Our Agent</h3>
+          <div class="agent-system" aria-label="Workshop agent component flow">
+            <div class="agent-system-line">
+              <div class="flow-item">Question</div>
+              <div class="agent-components">
+                <div class="component-card">
+                  <strong>Planner</strong>
+                  <code>llama3.2:1b</code>
+                  <p>Creates search plan</p>
+                </div>
+                <div class="component-card">
+                  <strong>Retriever</strong>
+                  <code>nomic-embed-text</code>
+                  <p>Searches by meaning</p>
+                </div>
+                <div class="component-card">
+                  <strong>Evaluator</strong>
+                  <code>llama3.2:1b</code>
+                  <p>Checks evidence</p>
+                </div>
+                <div class="component-card">
+                  <strong>Fact Extractor</strong>
+                  <code>llama3.2:1b</code>
+                  <p>Extracts facts</p>
+                </div>
+                <div class="component-card">
+                  <strong>Answer Generator</strong>
+                  <code>qwen3:4b</code>
+                  <p>Writes answer</p>
+                </div>
+              </div>
+              <div class="flow-item">Answer</div>
+            </div>
+          </div>
+          <p class="intro">Separated by job. The workshop agent splits planning, retrieval, evaluation, fact extraction, and answer generation across purpose-fit components.</p>
+        </article>
+      </div>
+      <div class="milestone" aria-labelledby="systems-title">
+        <h3 id="systems-title">Key Takeaway</h3>
+        <p>Most modern AI products are systems, not single models. The agent combines models, embeddings, tools, state, control flow, and guardrails.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="models-work-title">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">System roles</div>
+          <h2 id="models-work-title">How Models Work Together</h2>
+        </div>
+        <p class="section-copy">Most people think agent means one LLM. This agent is closer to LLM + embeddings + tools + state + control flow + guardrails.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Model Used</th>
+              <th>Why This Model</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>agent/02_agent.py</code></td><td><code>llama3.2:1b</code> conceptually for controller decisions</td><td>Lightweight model for narrow control decisions; the file mainly handles orchestration and state.</td></tr>
+            <tr><td><code>agent/04_guardrails.py</code></td><td>None</td><td>Uses simple scope logic rather than a model.</td></tr>
+            <tr><td><code>agent/05_planner.py</code></td><td><code>llama3.2:1b</code></td><td>Good enough for generating retrieval queries and following instructions.</td></tr>
+            <tr><td><code>agent/06_retrieve.py</code></td><td><code>nomic-embed-text</code></td><td>Embedding model used for semantic search against ChromaDB.</td></tr>
+            <tr><td><code>agent/07_evaluator.py</code></td><td><code>llama3.2:1b</code></td><td>Judges whether evidence is sufficient; also has rule-based fallback.</td></tr>
+            <tr><td><code>agent/08_extract_fact.py</code></td><td><code>llama3.2:1b</code></td><td>Extracts structured facts from evidence chunks.</td></tr>
+            <tr><td><code>agent/10_answer.py</code></td><td><code>qwen3:4b</code></td><td>Used for richer final answer synthesis.</td></tr>
+            <tr><td><code>agent/11_profiler.py</code></td><td><code>qwen3:4b</code></td><td>Used for report profiling and richer understanding of report topics.</td></tr>
+            <tr><td><code>agent/12_prompts.py</code></td><td>None</td><td>Reference file showing prompt roles.</td></tr>
+            <tr><td><code>agent/13_run_financial_agent.py</code></td><td>None directly</td><td>Runner script that starts the full system.</td></tr>
+            <tr><td><code>agent/14_try_guardrails.py</code></td><td>None directly</td><td>Demo script for testing guardrails.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="steps" style="margin-top: 16px;">
+        <article class="step-card">
+          <h3>Reasoning and Generation</h3>
+          <p>Used by planning, evaluation, fact extraction, answer generation, and profiling. Models: <code>llama3.2:1b</code> and <code>qwen3:4b</code>.</p>
+        </article>
+        <article class="step-card">
+          <h3>Embedding and Retrieval</h3>
+          <p>Used by retrieval. Model: <code>nomic-embed-text</code>. Purpose: turn text into vectors so the system can search by meaning.</p>
+        </article>
+        <article class="step-card wide">
+          <h3>Control Flow</h3>
+          <p>Used by <code>agent/02_agent.py</code> and LangGraph-style Python logic. Purpose: keep state, choose the next step, record outputs, and stop.</p>
+        </article>
+      </div>
+      <p class="intro">The agent is not one model doing everything. Good AI products often combine small reasoning models, embedding models, deterministic logic, guardrails, state, and workflow control.</p>
+    </section>
+
+    <section class="section" aria-labelledby="diagram-title">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Architecture diagram</div>
+          <h2 id="diagram-title">Session 3: Financial Agent Architecture</h2>
+        </div>
+        <p class="section-copy">How LangGraph, tools, retrieval, models, state, and guardrails work together.</p>
+      </div>
+      <div class="agent-diagram">
+        <div class="diagram-grid">
+          <div class="diagram-card">
+            <strong>User Question</strong>
+            <p>"What are Australia Post's key financial risks?"</p>
+            <div class="diagram-card" style="margin-top: 12px;">
+              <strong>Guardrails</strong>
+              <p><code>agent/04_guardrails.py</code><br />Allowed? Continue.<br />Not allowed? Refuse and stop.</p>
+            </div>
+          </div>
+          <div class="loop-container">
+            <h3>LangGraph Agent Loop: State + Control Flow</h3>
+            <div class="loop-card decision-card" style="margin-bottom: 10px;">
+              <strong>Agent Controller</strong>
+              <p><code>agent/02_agent.py</code><br />Maintains state, chooses next step, tracks stop reasons, and coordinates workflow.</p>
+            </div>
+            <div class="loop-grid">
+              <div class="loop-card"><strong>Profile Report</strong><p><code>agent/11_profiler.py</code><br />Model: <code>qwen3:4b</code></p></div>
+              <div class="loop-card"><strong>Plan Search</strong><p><code>agent/05_planner.py</code><br />Model: <code>llama3.2:1b</code></p></div>
+              <div class="loop-card"><strong>Retrieve Evidence</strong><p><code>agent/06_retrieve.py</code><br />Model: <code>nomic-embed-text</code></p></div>
+              <div class="loop-card"><strong>Evaluate Evidence</strong><p><code>agent/07_evaluator.py</code><br />Model: <code>llama3.2:1b</code></p></div>
+              <div class="loop-card decision-card"><strong>Enough Evidence?</strong><p>No: search again.<br />Yes: extract facts.</p></div>
+              <div class="loop-card"><strong>Extract Facts</strong><p><code>agent/08_extract_fact.py</code><br />Model: <code>llama3.2:1b</code></p></div>
+              <div class="loop-card"><strong>Generate Answer</strong><p><code>agent/10_answer.py</code><br />Model: <code>qwen3:4b</code></p></div>
+              <div class="loop-card"><strong>Stop Decision</strong><p><code>agent/02_agent.py</code><br />Stop reason recorded.</p></div>
+            </div>
+          </div>
+          <div class="diagram-card">
+            <strong>Final Answer</strong>
+            <p>Citations<br />Quality result<br />Stop reason</p>
+            <div class="diagram-card" style="margin-top: 12px;">
+              <strong>Chroma Vector DB</strong>
+              <p>Report chunks from Session 2.<br />Embeddings: <code>nomic-embed-text</code>.<br />Connected to retrieval.</p>
+            </div>
+          </div>
+        </div>
+        <div class="diagram-support">
+          <div class="state-strip">
+            <strong>Agent State remembers</strong>
+            <div class="state-list">
+              <span>Original question</span>
+              <span>Search plan</span>
+              <span>Retrieved chunks</span>
+              <span>Evidence quality</span>
+              <span>Extracted facts</span>
+              <span>Answer</span>
+              <span>Quality result</span>
+              <span>Stop reason</span>
+            </div>
+          </div>
+          <div class="diagram-card">
+            <strong>Big picture</strong>
+            <p>The agent is not just retrieving once. It is planning, searching, checking, deciding, and stopping with a reason.</p>
+          </div>
+        </div>
+        <div class="explainer-grid">
+          <div class="explainer-card"><strong>LLM</strong><p>Reasoning and writing</p></div>
+          <div class="explainer-card"><strong>Embeddings</strong><p>Search by meaning</p></div>
+          <div class="explainer-card"><strong>Tools</strong><p>Actions the agent can take</p></div>
+          <div class="explainer-card"><strong>LangGraph</strong><p>State and control flow</p></div>
+          <div class="explainer-card"><strong>Guardrails</strong><p>Safety and scope</p></div>
+          <div class="explainer-card"><strong>Stop reason</strong><p>Why the run ended</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="layer-label">Application</div>
+
+    <section class="section" aria-labelledby="checklist-title">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">The path</div>
+          <h2 id="checklist-title">Session 3 Checklist</h2>
+        </div>
+        <p class="section-copy">Run these from the real ai-agent-workshop folder. This lab assumes Session 2 has already created section-aware chunks and a local Chroma database.</p>
+      </div>
+      <div class="steps">
+        <article class="step-card wide split-card">
+          <div>
+            <div class="step-top">
+              <span class="number">Get</span>
+              <span class="icon" aria-hidden="true">ZIP</span>
+            </div>
+            <h3>Open The Workshop Folder</h3>
+            <p>Use the workshop folder you were given. Session 3 agent files live in <code>agent/</code>; earlier RAG scripts live in <code>scripts/</code>.</p>
+            <pre><code>ai-agent-workshop/
+agent/
+scripts/
+data/
+outputs/</code></pre>
+          </div>
+          <div class="callout">
+            <h3>Before You Run Commands</h3>
+            <p>Open the workshop folder in your terminal first. The commands below assume you are already inside that folder.</p>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-top">
+            <span class="number">Start</span>
+            <span class="icon" aria-hidden="true">&gt;_</span>
+          </div>
+          <h3>Restart The Workshop Environment</h3>
+          <p>Open the ai-agent-workshop folder and switch the project environment back on.</p>
+          <div class="os-grid">
+            <div class="os-box">
+              <div class="os-title">Mac</div>
+              <pre><code>cd path/to/ai-agent-workshop
+source venv/bin/activate</code></pre>
+            </div>
+            <div class="os-box">
+              <div class="os-title">Windows</div>
+              <pre><code>cd path\to\ai-agent-workshop
+venv\Scripts\activate</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-top">
+            <span class="number">0</span>
+            <span class="icon" aria-hidden="true">AI</span>
+          </div>
+          <h3>Install Packages And Participant Models</h3>
+          <p>Participants only need the small control model and the embedding model for the hands-on agent loop.</p>
+          <pre><code>pip install -r requirements.txt
+ollama pull llama3.2:1b
+ollama pull nomic-embed-text</code></pre>
+          <div class="note">The larger <code>qwen3:4b</code> model is useful for richer demo synthesis, but it is not required for every participant to understand the agent loop.</div>
+        </article>
+
+        <article class="step-card wide split-card">
+          <div>
+            <div class="step-top">
+              <span class="number">1</span>
+              <span class="icon" aria-hidden="true">DB</span>
+            </div>
+            <h3>Bring Forward Session 2 Outputs</h3>
+            <p>The agent reuses the section-aware chunks and Chroma database already created during Session 2. Check that both expected outputs are present before running the agent.</p>
+            <pre><code>python -c "from pathlib import Path; required=[Path('outputs/chroma_db'), Path('outputs/auspost_section_chunks.json')]; missing=[str(p) for p in required if not p.exists()]; print('Session 2 outputs ready' if not missing else 'Missing: ' + ', '.join(missing))"</code></pre>
+          </div>
+          <div class="callout">
+            <h3>If Anything Is Missing</h3>
+            <p>In the folder where you completed Session 2, rerun the section-aware output steps, then copy the generated <code>outputs/chroma_db/</code> folder and <code>outputs/auspost_section_chunks.json</code> file into this Session 3 folder.</p>
+            <pre><code>python scripts/03_chunk_section_aware.py
+python scripts/07_embed_chunks_section_aware.py</code></pre>
+          </div>
+        </article>
+
+        <article class="step-card wide split-card">
+          <div>
+            <div class="step-top">
+              <span class="number">2</span>
+              <span class="icon" aria-hidden="true">RUN</span>
+            </div>
+            <h3>Run The Financial Agent</h3>
+            <p>This runs the full decision loop and prints the trace, answer, citations, quality result, and stop reason.</p>
+            <pre><code>python agent/13_run_financial_agent.py --question "What are Australia Post's key financial risks?"</code></pre>
+          </div>
+          <div class="callout">
+            <h3>What success looks like</h3>
+            <p>The terminal prints <code>TOOL TRACE</code>, <code>ANSWER</code>, <code>CITATIONS</code>, <code>QUALITY</code>, and <code>STOP REASON</code>.</p>
+          </div>
+        </article>
+
+        <article class="step-card wide split-card">
+          <div>
+            <div class="step-top">
+              <span class="number">3</span>
+              <span class="icon" aria-hidden="true">QA</span>
+            </div>
+            <h3>Test Guardrails And Failure Modes</h3>
+            <p>Compare a financial question, a risk question, and an unrelated question.</p>
+            <pre><code>python agent/14_try_guardrails.py</code></pre>
+          </div>
+          <div class="callout">
+            <h3>What success looks like</h3>
+            <p>Financial questions continue through the agent. The unrelated question should stop with <code>guardrail_refusal</code>.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="script-reference-title">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Reference</div>
+          <h2 id="script-reference-title">Script Reference</h2>
+        </div>
+        <p class="section-copy">Copy from the Command column when you want to prove one part of the agent is working.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Script</th>
+              <th>Command</th>
+              <th>What It Proves</th>
+              <th>Expected Output</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>agent/11_profiler.py</code></td>
+              <td><pre><code>python agent/11_profiler.py</code></pre></td>
+              <td>The report chunks can be loaded and profiled for retrieval planning.</td>
+              <td>Prints a report profile and writes <code>outputs/report_profile.txt</code>.</td>
+            </tr>
+            <tr>
+              <td><code>agent/13_run_financial_agent.py</code></td>
+              <td><pre><code>python agent/13_run_financial_agent.py --question "What are Australia Post's key financial risks?"</code></pre></td>
+              <td>The full agent loop can plan, retrieve, evaluate, extract facts, answer, cite, and check quality.</td>
+              <td>Prints <code>TOOL TRACE</code>, <code>ANSWER</code>, <code>CITATIONS</code>, <code>QUALITY</code>, and <code>STOP REASON</code>.</td>
+            </tr>
+            <tr>
+              <td><code>agent/14_try_guardrails.py</code></td>
+              <td><pre><code>python agent/14_try_guardrails.py</code></pre></td>
+              <td>The scope filter separates annual-report questions from unrelated questions.</td>
+              <td>Shows in-scope checks and <code>guardrail_refusal</code> for the unrelated question.</td>
+            </tr>
+            <tr>
+              <td><code>agent/12_prompts.py</code></td>
+              <td><pre><code>python agent/12_prompts.py</code></pre></td>
+              <td>Learners can see which module owns each prompt role.</td>
+              <td>Prints profiler, planner, evaluator, fact extractor, and answer generator roles.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="discussion-title">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Product judgement</div>
+          <h2 id="discussion-title">Product Discussion</h2>
+        </div>
+        <p class="section-copy">These questions help decide where agentic workflows create real business value.</p>
+      </div>
+      <div class="steps">
+        <article class="step-card">
+          <h3>Why Not Use ChatGPT?</h3>
+          <p>Most products need company data, workflows, controls, and auditability.</p>
+        </article>
+        <article class="step-card">
+          <h3>When Does RAG Fail?</h3>
+          <p>RAG struggles when the task needs decisions, multiple searches, tool use, or validation.</p>
+        </article>
+        <article class="step-card">
+          <h3>Where Would You Use This?</h3>
+          <p>Insurance claims, procurement, customer support, compliance review, and financial analysis.</p>
+        </article>
+        <article class="step-card">
+          <h3>What Should Never Be Fully Autonomous?</h3>
+          <p>Payments, legal decisions, medical advice, and any workflow where accountability must remain human.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="layer-label">Reference</div>
+
+    <section class="section" aria-labelledby="agent-state-title">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Appendix</div>
+          <h2 id="agent-state-title">Appendix: Agent State</h2>
+        </div>
+        <p class="section-copy">State is the running memory of one agent run. It lets the system carry evidence, decisions, and stop reasons from step to step.</p>
+      </div>
+      <div class="insight-grid">
+        <article class="panel">
+          <h3>Without State</h3>
+          <div class="workflow pipeline-workflow" aria-label="Without state" style="margin-top: 14px;">
+            <div class="flow-item">Question</div>
+            <div class="flow-item">Forget Everything</div>
+            <div class="flow-item">Answer</div>
+          </div>
+          <p class="intro">Every step starts from scratch.</p>
+        </article>
+        <article class="panel">
+          <h3>With State</h3>
+          <div class="workflow" aria-label="With state" style="margin-top: 14px;">
+            <div class="flow-item">Question</div>
+            <div class="flow-item">Retrieve Evidence</div>
+            <div class="flow-item">Store Evidence</div>
+            <div class="flow-item">Extract Facts</div>
+            <div class="flow-item">Store Facts</div>
+            <div class="flow-item">Generate Answer</div>
+            <div class="flow-item">Stop Reason</div>
+          </div>
+          <p class="intro">Each step builds on previous work.</p>
+        </article>
+      </div>
+      <p class="intro">Without state there is no memory, no loops, no planning, and no multi-step reasoning. State is one of the biggest differences between a chatbot and an agent.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>State Item</th>
+              <th>What It Remembers</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>question</code></td><td>The user request the agent is trying to answer.</td></tr>
+            <tr><td><code>trace</code></td><td>The ordered record of tools used and what each tool returned.</td></tr>
+            <tr><td><code>queries</code></td><td>The search queries the planner created for retrieval.</td></tr>
+            <tr><td><code>evidence</code></td><td>The annual-report chunks found by retrieval.</td></tr>
+            <tr><td><code>evaluation</code></td><td>The evidence sufficiency check that decides whether the agent can answer.</td></tr>
+            <tr><td><code>facts</code></td><td>The grounded claims, numbers, sections, and page references pulled from evidence.</td></tr>
+            <tr><td><code>calculations</code></td><td>Any simple calculated values derived from extracted facts.</td></tr>
+            <tr><td><code>answer</code></td><td>The response prepared for the user.</td></tr>
+            <tr><td><code>quality</code></td><td>The final check on evidence, citations, and answer quality.</td></tr>
+            <tr><td><code>stop_reason</code></td><td>Why the run ended, such as answer ready, guardrail refusal, or insufficient evidence.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="components-title">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Appendix</div>
+          <h2 id="components-title">Appendix: Three Types of Components</h2>
+        </div>
+        <p class="section-copy">When looking at the codebase, group files into three buckets.</p>
+      </div>
+      <div class="steps">
+        <article class="step-card">
+          <h3>AI Components</h3>
+          <p>These use an LLM to reason, judge, extract, or write: <code>agent/05_planner.py</code>, <code>agent/07_evaluator.py</code>, <code>agent/08_extract_fact.py</code>, <code>agent/10_answer.py</code>, and <code>agent/11_profiler.py</code>.</p>
+        </article>
+        <article class="step-card">
+          <h3>Retrieval Components</h3>
+          <p>These find information. <code>agent/06_retrieve.py</code> uses ChromaDB and <code>nomic-embed-text</code> to search by meaning.</p>
+        </article>
+        <article class="step-card wide">
+          <h3>Control Components</h3>
+          <p>These coordinate workflow, safety, and state: <code>agent/01_main.py</code>, <code>agent/02_agent.py</code>, <code>agent/03_tools.py</code>, <code>agent/04_guardrails.py</code>, <code>agent/13_run_financial_agent.py</code>, and <code>agent/14_try_guardrails.py</code>.</p>
+        </article>
+      </div>
+      <p class="intro">A working agent is not just an LLM. It is reasoning plus retrieval plus control flow.</p>
+    </section>
+
+    <section class="section" aria-labelledby="langgraph-map-title">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Appendix</div>
+          <h2 id="langgraph-map-title">Appendix: LangGraph Mapping</h2>
+        </div>
+        <p class="section-copy">Use this to connect the plain-English agent concepts to LangGraph-style implementation.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>LangGraph Concept</th>
+              <th>Project Equivalent</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>State</td><td><code>AgentState</code> in <code>agent/02_agent.py</code></td></tr>
+            <tr><td>Node</td><td>Planner, retriever, evaluator, extractor, answer generator</td></tr>
+            <tr><td>Tool</td><td>Functions wrapped in <code>agent/03_tools.py</code></td></tr>
+            <tr><td>Conditional edge</td><td>Decisions made by the agent controller</td></tr>
+            <tr><td>Loop</td><td>Search again if evidence is not enough</td></tr>
+            <tr><td>End condition</td><td>Stop reason such as answer ready, guardrail refusal, or insufficient evidence</td></tr>
+            <tr><td>Trace</td><td>Tool records stored during the run</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="intro">Even if the code uses simple Python wrappers around these behaviours, this is the mental model LangGraph gives you: stateful steps connected by decisions.</p>
+    </section>
+
+    <section class="section" aria-labelledby="module-reference-title">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Appendix</div>
+          <h2 id="module-reference-title">Appendix: Module Reference</h2>
+        </div>
+        <p class="section-copy">Use this table when you want to know where a behaviour lives, why it exists, and what it connects to.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Module</th>
+              <th>What It Does</th>
+              <th>Why It Exists</th>
+              <th>How It Achieves Its Goal</th>
+              <th>Model Used</th>
+              <th>Connected To</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>agent/01_main.py</code></td><td>CLI entrypoint</td><td>Gives the user a simple way to ask a question and see the agent trace and answer</td><td>Reads user input, calls <code>run_financial_agent()</code>, prints tool trace, answer, quality result, and stop reason</td><td>None directly</td><td>Loads <code>agent/02_agent.py</code></td></tr>
+            <tr><td><code>agent/02_agent.py</code></td><td>Agent controller</td><td>Turns the fixed RAG workflow into a tool-using loop</td><td>Maintains <code>AgentState</code>, chooses next tool, runs tool, records result, stops when answer is ready or failures occur</td><td><code>llama3.2:1b</code> conceptually for controller decisions; mostly orchestration logic</td><td>Loads <code>agent/03_tools.py</code> and <code>agent/04_guardrails.py</code></td></tr>
+            <tr><td><code>agent/03_tools.py</code></td><td>Tool layer</td><td>Gives the agent callable actions instead of one hardcoded pipeline</td><td>Wraps retrieval, evaluation, fact extraction, calculation, answer generation, citation checks, report loading, and quality checks as tools</td><td>Uses other modules; no standalone model</td><td>Loads <code>agent/05_planner.py</code>, <code>agent/06_retrieve.py</code>, <code>agent/07_evaluator.py</code>, <code>agent/08_extract_fact.py</code>, <code>agent/10_answer.py</code>, and <code>agent/11_profiler.py</code></td></tr>
+            <tr><td><code>agent/04_guardrails.py</code></td><td>Scope filter</td><td>Prevents the agent from answering unrelated questions</td><td>Checks whether the question contains financial/report keywords</td><td>None</td><td>Used by <code>agent/02_agent.py</code> and <code>agent/14_try_guardrails.py</code></td></tr>
+            <tr><td><code>agent/05_planner.py</code></td><td>Retrieval query planner</td><td>Better retrieval starts with better search queries</td><td>Loads report profile, builds prompt, asks model for search queries, removes bad or duplicate query lines</td><td><code>llama3.2:1b</code></td><td>Used by <code>agent/03_tools.py</code>; reads <code>outputs/report_profile.txt</code></td></tr>
+            <tr><td><code>agent/06_retrieve.py</code></td><td>Vector retriever</td><td>Finds relevant annual-report chunks from ChromaDB</td><td>Embeds query, searches Chroma collection, ranks evidence by semantic relevance and section quality</td><td><code>nomic-embed-text</code></td><td>Used by <code>agent/03_tools.py</code>; reads <code>outputs/chroma_db</code></td></tr>
+            <tr><td><code>agent/07_evaluator.py</code></td><td>Evidence sufficiency judge</td><td>Stops the agent from answering with weak evidence</td><td>Builds deterministic retrieval signals, asks model whether evidence answers question, falls back to rule-based evaluation if model output fails</td><td><code>llama3.2:1b</code></td><td>Used by <code>agent/03_tools.py</code>; receives evidence from <code>agent/06_retrieve.py</code></td></tr>
+            <tr><td><code>agent/08_extract_fact.py</code></td><td>Structured fact extractor</td><td>Separates raw evidence from final interpretation to reduce hallucination</td><td>For each evidence chunk, asks model to extract facts with source ID, page range, section, and relevance</td><td><code>llama3.2:1b</code></td><td>Used by <code>agent/03_tools.py</code>; output feeds <code>agent/10_answer.py</code></td></tr>
+            <tr><td><code>agent/09_extract_facts.py</code></td><td>Compatibility wrapper</td><td>Keeps older fact-extraction naming visible for learners</td><td>Re-exports fact extraction functions from <code>agent/08_extract_fact.py</code></td><td>None</td><td>Loads <code>agent/08_extract_fact.py</code></td></tr>
+            <tr><td><code>agent/10_answer.py</code></td><td>Final answer generator</td><td>Produces the user-facing financial answer</td><td>Builds context from evidence, includes extracted facts and calculations, asks model for strict JSON, validates and formats result</td><td><code>qwen3:4b</code></td><td>Used by <code>agent/03_tools.py</code>; consumes evidence and facts</td></tr>
+            <tr><td><code>agent/11_profiler.py</code></td><td>Report profiler</td><td>Helps planner understand what topics and terms exist in the report</td><td>Loads chunks, samples financial, risk, and business sections, asks model to create a report profile</td><td><code>qwen3:4b</code></td><td>Used directly as a script; reused by <code>agent/03_tools.py</code> for <code>load_new_report</code></td></tr>
+            <tr><td><code>agent/12_prompts.py</code></td><td>Prompt map / reference</td><td>Helps learners see which module owns each prompt role</td><td>Stores metadata about profiler, planner, evaluator, fact extractor, and answer generator prompts</td><td>None</td><td>Educational / reference script</td></tr>
+            <tr><td><code>agent/13_run_financial_agent.py</code></td><td>End-to-end runner</td><td>Gives participants a single command to run the full financial agent</td><td>Loads the agent module, accepts a question, runs the agent, and prints output</td><td>None directly</td><td>Calls <code>agent/02_agent.py</code> through the loaded runner</td></tr>
+            <tr><td><code>agent/14_try_guardrails.py</code></td><td>Guardrail demo</td><td>Shows how in-scope and out-of-scope questions are handled</td><td>Loads guardrail logic and runs example questions</td><td>None directly</td><td>Loads <code>agent/04_guardrails.py</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="troubleshooting-title">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">When it breaks</div>
+          <h2 id="troubleshooting-title">Troubleshooting</h2>
+        </div>
+        <p class="section-copy">Most workshop failures come from environment setup, missing Session 2 outputs, or local model availability.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Problem</th>
+              <th>Likely Cause</th>
+              <th>Try This</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Ollama not running</td><td>The local model server is closed.</td><td>Open Ollama, then rerun the command.</td></tr>
+            <tr><td>Missing participant model</td><td>A required participant model has not been pulled yet.</td><td>Run <code>ollama pull llama3.2:1b</code> and <code>ollama pull nomic-embed-text</code>.</td></tr>
+            <tr><td><code>ModuleNotFoundError</code></td><td>Packages are missing or the command is not being run from the Session 3 folder.</td><td>Run <code>pip install -r requirements.txt</code> and confirm the folder contains <code>agent/</code>.</td></tr>
+            <tr><td>Chroma DB not found</td><td><code>outputs/chroma_db/</code> was not copied from Session 2.</td><td>Run the Session 2 section-aware embedding step, then copy the Chroma folder into Session 3 <code>outputs/</code>.</td></tr>
+            <tr><td>Missing chunk JSON</td><td><code>outputs/auspost_section_chunks.json</code> was not copied from Session 2.</td><td>Run the Session 2 section-aware chunking step, then copy the JSON file into Session 3 <code>outputs/</code>.</td></tr>
+            <tr><td>Slow answer generation</td><td>The facilitator model is doing richer local synthesis.</td><td>Use a shorter question, wait for the demo machine, or focus on the trace and stop reason.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section preview" aria-labelledby="takeaways-title">
+      <div class="session-number">3</div>
+      <div>
+        <div class="eyebrow">Takeaways</div>
+        <h2 id="takeaways-title">What You Should Remember</h2>
+        <ul class="summary-list">
+          <li><span class="check">&check;</span><span>A chatbot answers.</span></li>
+          <li><span class="check">&check;</span><span>A RAG system retrieves then answers.</span></li>
+          <li><span class="check">&check;</span><span>An agent decides what to do.</span></li>
+          <li><span class="check">&check;</span><span>An agent chooses which tool to use.</span></li>
+          <li><span class="check">&check;</span><span>An agent decides whether evidence is enough.</span></li>
+          <li><span class="check">&check;</span><span>An agent knows when it should stop.</span></li>
+        </ul>
+        <p class="intro">Everything else is implementation. If you understand that loop, you understand agents better than most product managers.</p>
+      </div>
+    </section>
+
+    <section class="section preview" aria-labelledby="journey-title">
+      <div class="session-number">1-3</div>
+      <div>
+        <div class="eyebrow">The Journey</div>
+        <h2 id="journey-title">The Journey</h2>
+        <ul class="summary-list">
+          <li><span class="check">&check;</span><span>Session 1: Run AI</span></li>
+          <li><span class="check">&check;</span><span>Session 2: Teach AI To Read</span></li>
+          <li><span class="check">&check;</span><span>Session 3: Teach AI To Decide</span></li>
+        </ul>
+        <p class="intro">You now understand the core building blocks behind most modern AI products. An agent is not magic autonomy. It is a controlled loop with visible tools, evidence, and stop reasons.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span><strong>Roadmap Refugees</strong> AI Agent Workshop</span>
+      <span>Session 3: Teach AI To Decide</span>
+    </footer>
+  </main>
+</body>
+</html>
